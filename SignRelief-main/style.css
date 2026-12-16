@@ -1,0 +1,258 @@
+/* Basic reset and dark theme for the UI */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 16px;
+    background-color: #141414;
+    font-family: 'Courier New', Courier, monospace;
+    color: #f0f0f0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+}
+
+.title {
+    margin: 0 0 14px 0;
+    font-size: 20px;
+    text-align: center;
+    letter-spacing: 0.5px;
+    color: #e6ffe6;
+}
+
+.workspace {
+    display: flex;
+    gap: 18px;
+    align-items: stretch;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* Container for the video feed and drawing canvas */
+.container {
+    position: relative;
+    width: 800px;
+    height: 600px;
+    background-color: #000;
+    border: 2px solid #333;
+    border-radius: 10px;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+/* Mirror effect applied to the video and canvas so the user sees themselves naturally */
+video, canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    transform: scaleX(-1);
+}
+
+/* Heads Up Display for real-time detected words */
+.hud {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    right: 16px;
+    z-index: 10;
+    background-color: rgba(0, 0, 0, 0.58);
+    padding: 10px 14px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.hud-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 22px;
+    font-weight: bold;
+    text-shadow: 1px 1px 3px #000;
+}
+
+#currentWord {
+    color: #ff5252;
+}
+
+.hand-badge {
+    font-size: 14px;
+    font-weight: normal;
+    color: #b8eaff;
+    background: rgba(0, 191, 255, 0.16);
+    border: 1px solid rgba(0, 191, 255, 0.4);
+    padding: 3px 9px;
+    border-radius: 999px;
+}
+
+.progress-track {
+    margin-top: 8px;
+    width: 100%;
+    height: 6px;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #00e5ff, #00ff88);
+    transition: width 60ms linear;
+}
+
+/* Subtitle bar for compiled sentence display */
+.subtitle-bar {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    min-height: 78px;
+    background-color: rgba(0, 0, 0, 0.84);
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 18px;
+    border-top: 1px solid #2b2b2b;
+}
+
+.subtitle-text {
+    font-size: 28px;
+    font-weight: bold;
+    color: white;
+    overflow-x: auto;
+    white-space: nowrap;
+}
+
+.subtitle-actions {
+    display: flex;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.btn {
+    background: #2a2a2a;
+    color: #f0f0f0;
+    border: 1px solid #444;
+    border-radius: 6px;
+    padding: 7px 12px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background: #3a3a3a;
+}
+
+.btn-danger {
+    border-color: #703333;
+    color: #ff9c9c;
+}
+
+.btn-danger:hover {
+    background: #4d2222;
+}
+
+/* Initial loading text */
+#loading {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 20;
+    font-size: 22px;
+    text-align: center;
+}
+
+/* ASL Reference Guide Panel */
+.guide-panel {
+    width: 320px;
+    max-height: 600px;
+    overflow-y: auto;
+    background-color: #1c1c1c;
+    border: 2px solid #2f2f2f;
+    border-radius: 10px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.guide-img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 6px;
+    border: 1px solid #383838;
+    margin-bottom: 8px;
+    display: block;
+    background-color: #141414;
+}
+
+.guide-panel h3 {
+    margin: 0 0 4px 0;
+    font-size: 16px;
+    color: #00e5ff;
+    border-bottom: 1px solid #333;
+    padding-bottom: 8px;
+}
+
+.guide-card {
+    background: #242424;
+    border: 1px solid #353535;
+    border-radius: 8px;
+    padding: 11px 12px;
+    transition: border-color 150ms ease, background-color 150ms ease, box-shadow 150ms ease;
+}
+
+.guide-card.active {
+    border-color: #00ff88;
+    background: #173023;
+    box-shadow: 0 0 12px rgba(0, 255, 136, 0.25);
+}
+
+.card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 6px;
+}
+
+.word-tag {
+    font-size: 16px;
+    font-weight: bold;
+    color: #ffffff;
+}
+
+.guide-card.active .word-tag {
+    color: #00ff88;
+}
+
+.hands-tag {
+    font-size: 11px;
+    color: #b8eaff;
+    background: rgba(0, 191, 255, 0.14);
+    border: 1px solid rgba(0, 191, 255, 0.35);
+    padding: 2px 7px;
+    border-radius: 999px;
+}
+
+.guide-card p {
+    margin: 4px 0;
+    font-size: 12px;
+    line-height: 1.45;
+    color: #cccccc;
+}
+
+.motion-hint {
+    color: #9cd9b8 !important;
+}

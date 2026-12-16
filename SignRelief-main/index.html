@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SignRelief — Real ASL Gesture Tracker</title>
+
+    <!-- 
+      MediaPipe libraries for computer vision. 
+      Fetched directly via CDN to avoid local Node.js installations.
+    -->
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/control_utils/control_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+
+    <!-- Link to external stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <h2 class="title">SignRelief: American Sign Language (ASL) Formal Logic Tracker</h2>
+
+    <div class="workspace">
+        <div class="container">
+            <!-- Overlay shown while MediaPipe models are downloading -->
+            <div id="loading">Loading Models and Waiting for Camera...</div>
+
+            <!-- Hidden video element that captures the raw webcam feed -->
+            <video id="video" autoplay playsinline></video>
+
+            <!-- Canvas where we draw the hand landmarks and skeleton over the video -->
+            <canvas id="canvas"></canvas>
+
+            <!-- Heads-Up Display: detected ASL sign, hand count, and hold progress -->
+            <div class="hud">
+                <div class="hud-row">
+                    <span>ASL Sign: <span id="currentWord">None</span></span>
+                    <span id="handStatus" class="hand-badge">Hands: 0/2</span>
+                </div>
+                <div class="progress-track">
+                    <div id="holdProgressBar" class="progress-fill"></div>
+                </div>
+            </div>
+
+            <!-- The final compiled sentence buffer with Undo / Clear controls -->
+            <div class="subtitle-bar">
+                <div class="subtitle-text" id="sentenceOutput">...</div>
+                <div class="subtitle-actions">
+                    <button id="undoBtn" class="btn" title="Remove last word (Backspace)">Undo</button>
+                    <button id="clearBtn" class="btn btn-danger" title="Clear sentence (Esc)">Clear</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Compact ASL Reference Guide -->
+        <aside class="guide-panel">
+            <h3>ASL Reference Guide</h3>
+
+            <div class="guide-card" id="card-WATER">
+                <div class="card-header">
+                    <span class="word-tag">WATER</span>
+                    <span class="hands-tag">1 Hand</span>
+                </div>
+                <img class="guide-img" src="assets/asl-water.jpg" alt="ASL WATER sign: W handshape tapping chin twice">
+                <p><strong>Handshape:</strong> ASL <strong>"W"</strong> — Index, middle &amp; ring fingers extended up; pinky folded down touching thumb.</p>
+                <p class="motion-hint"><strong>Motion:</strong> Tap index side twice against chin.</p>
+            </div>
+
+            <div class="guide-card" id="card-HELP">
+                <div class="card-header">
+                    <span class="word-tag">HELP</span>
+                    <span class="hands-tag">2 Hands</span>
+                </div>
+                <img class="guide-img" src="assets/asl-help.jpg" alt="ASL HELP sign: Thumbs-up fist resting on open flat palm lifting upward">
+                <p><strong>Handshape:</strong> Non-dominant open flat palm facing up; dominant <strong>"A" / thumbs-up fist</strong> resting on top of the palm.</p>
+                <p class="motion-hint"><strong>Motion:</strong> Lift both hands upward together.</p>
+            </div>
+
+            <div class="guide-card" id="card-DOCTOR">
+                <div class="card-header">
+                    <span class="word-tag">DOCTOR</span>
+                    <span class="hands-tag">2 Hands</span>
+                </div>
+                <img class="guide-img" src="assets/asl-doctor.jpg" alt="ASL DOCTOR sign: Curved fingertips tapping inner wrist pulse point twice">
+                <p><strong>Handshape:</strong> Non-dominant palm facing up exposing inner wrist; dominant curved fingertips (or <strong>"D"</strong> hand) on inner wrist.</p>
+                <p class="motion-hint"><strong>Motion:</strong> Tap twice on the inner wrist pulse point.</p>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Link to external Vanilla JS logic -->
+    <script src="app.js"></script>
+</body>
+</html>
